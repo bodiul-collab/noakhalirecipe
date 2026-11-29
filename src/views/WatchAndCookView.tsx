@@ -164,8 +164,19 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
     };
   }, [jsonLdData]);
 
+  useEffect(() => {
+    if (!activeModalVideo) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveModalVideo(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeModalVideo]);
+
   return (
-    <div className="w-full bg-[#FAF9F6] text-[#30302F] min-h-screen pb-20">
+    <div className="w-full max-w-full overflow-x-clip bg-[#FAF9F6] text-[#30302F] min-h-screen pb-20">
       {/* Top Breadcrumbs */}
       <div className="border-b border-[#E6E1D8] bg-white">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3.5">
@@ -202,10 +213,10 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
           <section
             id="featured-video-spotlight"
             aria-labelledby="featured-heading"
-            className="max-w-5xl mx-auto bg-white rounded-2xl border border-[#E6E1D8] shadow-sm p-5 sm:p-7 space-y-5"
+            className="max-w-5xl mx-auto w-full min-w-0 overflow-hidden bg-white rounded-2xl border border-[#E6E1D8] shadow-sm p-4 sm:p-7 space-y-5"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3F2EE] pb-4">
-              <div className="space-y-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F3F2EE] pb-4 min-w-0">
+              <div className="space-y-1 min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#F8CD78]">
                   Culinary Spotlight &middot; Step-by-Step Video
                 </p>
@@ -226,16 +237,16 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
                     onNavigate(`/recipes/${featuredRecipe.slug}`);
                   }
                 }}
-                className="text-xs font-bold text-[#E97520] hover:text-[#D75D17] inline-flex items-center gap-1 self-start sm:self-auto cursor-pointer whitespace-nowrap"
+                className="text-xs font-bold text-[#E97520] hover:text-[#D75D17] inline-flex items-center gap-1 self-start sm:self-auto cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Read Full Written Recipe</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start min-w-0">
               {/* Left Column: Existing Chicken Vindaloo YouTube Video Player */}
-              <div className="lg:col-span-6 w-full">
+              <div className="lg:col-span-6 w-full min-w-0">
                 <RecipeVideoCard
                   video={featuredRecipe.video}
                   recipeTitle={featuredRecipe.title}
@@ -243,7 +254,7 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
               </div>
 
               {/* Right Column: Recipe Details, Multilingual Title & Halal Designation */}
-              <div className="lg:col-span-6 space-y-4">
+              <div className="lg:col-span-6 min-w-0 space-y-4">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#615C55]">
                     <span className="inline-flex items-center gap-1 font-bold text-[#2D7A52]">
@@ -420,7 +431,7 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
                 return (
                   <article
                     key={recipe.id}
-                    className="bg-white rounded-xl border border-[#E6E1D8] overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col group"
+                    className="bg-white rounded-xl border border-[#E6E1D8] overflow-hidden min-w-0 shadow-2xs hover:shadow-md transition-all flex flex-col group"
                   >
                     {/* Thumbnail Poster with Play Overlay */}
                     <div className="relative aspect-video w-full bg-[#1E1B18] overflow-hidden">
@@ -467,14 +478,14 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
                       </div>
 
                       {/* Card Action Buttons */}
-                      <div className="grid grid-cols-2 gap-2 pt-1">
+                      <div className="grid grid-cols-2 gap-2 pt-1 min-w-0">
                         <button
                           type="button"
                           onClick={() => setActiveModalVideo(recipe)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFF4EA] border border-[#F8CD78] text-[#D75D17] hover:bg-[#FFE8D5] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                          className="w-full min-w-0 inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg bg-[#FFF4EA] border border-[#F8CD78] text-[#D75D17] hover:bg-[#FFE8D5] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                         >
-                          <Play className="w-3 h-3 fill-[#D75D17]" />
-                          <span>Watch Video</span>
+                          <Play className="w-3 h-3 fill-[#D75D17] shrink-0" />
+                          <span className="truncate">Watch Video</span>
                         </button>
 
                         <a
@@ -486,10 +497,10 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
                               onNavigate(`/recipes/${recipe.slug}`);
                             }
                           }}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E6E1D8] text-[#30302F] hover:bg-[#F3F2EE] hover:border-[#30302F] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
+                          className="w-full min-w-0 inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E6E1D8] text-[#30302F] hover:bg-[#F3F2EE] hover:border-[#30302F] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                         >
-                          <span>Written Recipe</span>
-                          <ChevronRight className="w-3 h-3 text-[#77736D]" />
+                          <span className="truncate">Written Recipe</span>
+                          <ChevronRight className="w-3 h-3 text-[#77736D] shrink-0" />
                         </a>
                       </div>
                     </div>
@@ -602,29 +613,29 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
       {/* Video Modal Player (if a card's Play is clicked) */}
       {activeModalVideo && activeModalVideo.video && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeModalVideo.video.videoTitle || activeModalVideo.title}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto overflow-x-hidden"
           onClick={() => setActiveModalVideo(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 space-y-4 shadow-2xl relative"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeModalVideo.video.videoTitle || activeModalVideo.title}
+            className="bg-white rounded-2xl w-full max-w-[calc(100vw-1.5rem)] sm:max-w-3xl min-w-0 max-h-[92dvh] overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 space-y-3 sm:space-y-4 shadow-2xl relative my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2 border-b border-[#F3F2EE]">
-              <div className="space-y-0.5">
+            <div className="flex items-start sm:items-center justify-between gap-3 pb-2 border-b border-[#F3F2EE] min-w-0">
+              <div className="space-y-0.5 min-w-0 flex-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#E97520]">
                   Video Tutorial
                 </span>
-                <h3 className="text-base font-bold text-[#242423] line-clamp-1 font-heading">
+                <h3 className="text-sm sm:text-base font-bold text-[#242423] font-heading leading-snug break-words">
                   {activeModalVideo.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveModalVideo(null)}
-                className="text-xs font-bold text-[#77736D] hover:text-[#242423] p-1.5 rounded-lg hover:bg-[#FAF9F6] cursor-pointer"
+                className="shrink-0 text-xs font-bold text-[#77736D] hover:text-[#242423] px-2.5 py-1.5 rounded-lg hover:bg-[#FAF9F6] cursor-pointer"
               >
                 Close &times;
               </button>
@@ -635,9 +646,10 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
               key={activeModalVideo.id}
               video={activeModalVideo.video}
               recipeTitle={activeModalVideo.title}
+              inModal={true}
             />
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#F3F2EE]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#F3F2EE] min-w-0">
               <a
                 href={`/recipes/${activeModalVideo.slug}`}
                 onClick={(e) => {
@@ -649,9 +661,9 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
                     onNavigate(`/recipes/${target.slug}`);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E97520] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E97520] hover:underline cursor-pointer break-words"
               >
-                <BookOpen className="w-3.5 h-3.5" />
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span>Go to full written recipe with ingredients &rarr;</span>
               </a>
             </div>

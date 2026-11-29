@@ -408,6 +408,10 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
               video: {
                 "@type": "VideoObject",
                 name: currentRecipe.video.videoTitle || `${currentRecipe.title} Recipe Video Tutorial`,
+                description:
+                  currentRecipe.video.videoDescription ||
+                  currentRecipe.seoDescription ||
+                  currentRecipe.description,
                 thumbnailUrl: [
                   currentRecipe.video.videoThumbnail ||
                     `https://i.ytimg.com/vi/${currentRecipe.video.youtubeVideoId}/hqdefault.jpg`,
@@ -415,13 +419,11 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
                 contentUrl:
                   currentRecipe.video.youtubeUrl ||
                   `https://youtu.be/${currentRecipe.video.youtubeVideoId}`,
-                embedUrl: `https://www.youtube-nocookie.com/embed/${currentRecipe.video.youtubeVideoId}`,
-                ...(currentRecipe.video.videoDescription && {
-                  description: currentRecipe.video.videoDescription,
-                }),
-                ...(currentRecipe.video.uploadDate && {
-                  uploadDate: currentRecipe.video.uploadDate,
-                }),
+                embedUrl: `https://www.youtube.com/embed/${currentRecipe.video.youtubeVideoId}`,
+                uploadDate:
+                  currentRecipe.video.uploadDate ||
+                  toIsoDate(currentRecipe.updatedDate) ||
+                  "2026-10-20",
                 ...(currentRecipe.video.videoDuration && {
                   duration: currentRecipe.video.videoDuration,
                 }),

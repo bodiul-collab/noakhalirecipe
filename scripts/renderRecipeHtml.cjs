@@ -140,6 +140,8 @@ function renderRecipePage(recipe, baseHtmlTemplate, options = {}) {
             video: {
               "@type": "VideoObject",
               name: recipe.video.videoTitle || `${recipe.title} Recipe Video Tutorial`,
+              description:
+                recipe.video.videoDescription || pageDescription,
               thumbnailUrl: [
                 recipe.video.videoThumbnail ||
                   `https://i.ytimg.com/vi/${recipe.video.youtubeVideoId}/hqdefault.jpg`,
@@ -147,13 +149,8 @@ function renderRecipePage(recipe, baseHtmlTemplate, options = {}) {
               contentUrl:
                 recipe.video.youtubeUrl ||
                 `https://youtu.be/${recipe.video.youtubeVideoId}`,
-              embedUrl: `https://www.youtube-nocookie.com/embed/${recipe.video.youtubeVideoId}`,
-              ...(recipe.video.videoDescription && {
-                description: recipe.video.videoDescription,
-              }),
-              ...(recipe.video.uploadDate && {
-                uploadDate: recipe.video.uploadDate,
-              }),
+              embedUrl: `https://www.youtube.com/embed/${recipe.video.youtubeVideoId}`,
+              uploadDate: recipe.video.uploadDate || isoDate,
               ...(recipe.video.videoDuration && {
                 duration: recipe.video.videoDuration,
               }),
@@ -285,22 +282,15 @@ function renderRecipePage(recipe, baseHtmlTemplate, options = {}) {
               Watch How to Cook ${escapeHtml(recipe.title)}
             </h2>
             <div class="aspect-video w-full rounded-lg overflow-hidden bg-[#1E1B18] relative mb-3">
-              <img
-                src="${escapeHtml(recipe.video.videoThumbnail || `https://i.ytimg.com/vi/${recipe.video.youtubeVideoId}/hqdefault.jpg`)}"
-                alt="${escapeHtml(recipe.video.videoTitle || recipe.title)}"
-                class="w-full h-full object-cover"
+              <iframe
+                src="https://www.youtube.com/embed/${escapeHtml(recipe.video.youtubeVideoId)}?rel=0&amp;playsinline=1"
+                title="${escapeHtml(recipe.video.videoTitle || recipe.title)} - Video Guide"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
                 loading="lazy"
-              />
-              <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <a
-                  href="${escapeHtml(recipe.video.youtubeUrl || `https://youtu.be/${recipe.video.youtubeVideoId}`)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E97520] text-white font-bold text-xs shadow-lg hover:bg-[#D75D17] transition-all"
-                >
-                  &#9658; Watch Video Tutorial on YouTube
-                </a>
-              </div>
+                class="w-full h-full border-0 block"
+                style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+              ></iframe>
             </div>
             <p class="text-xs text-[#77736D]">
               Video: <a href="${escapeHtml(recipe.video.youtubeUrl || `https://youtu.be/${recipe.video.youtubeVideoId}`)}" target="_blank" rel="noopener noreferrer" class="text-[#E97520] underline font-semibold">${escapeHtml(recipe.video.videoTitle || recipe.title)}</a>

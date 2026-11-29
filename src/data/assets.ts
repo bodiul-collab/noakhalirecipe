@@ -181,10 +181,13 @@ import pabdaFishCurryImg from "../assets/images/pabda_fish_curry_1791811952519.j
 import morogPolaoImg from "../assets/images/morog_polao_1791812310949.jpg";
 import dimChitoiPithaImg from "../assets/images/dim_chitoi_pitha_1791906868353.jpg";
 import dudhChitaiPithaImg from "../assets/images/dudh_chitoi_pitha_1791907361135.jpg";
+import puranDhakarGolgollaImg from "../assets/images/puran_dhakar_golgolla_1791950000000.jpg";
 import noakhaliLogoFullImg from "../assets/images/noakhali_kitchen_logo_1789072776240.jpg";
 import noakhaliLogoIconImg from "../assets/images/noakhali_kitchen_logo_1789072776240.jpg";
 
 export const IMAGES = {
+  puranDhakarGolgolla: puranDhakarGolgollaImg,
+  golgolla: puranDhakarGolgollaImg,
   dudhChitaiPitha: dudhChitaiPithaImg,
   dudhChitoiPitha: dudhChitaiPithaImg,
   dudhChitai: dudhChitaiPithaImg,
