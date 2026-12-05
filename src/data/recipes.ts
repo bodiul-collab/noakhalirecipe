@@ -1748,6 +1748,16 @@ const BASE_RECIPES: Recipe[] = [
       "Mezbani Fusion",
       "Low and Slow",
     ],
+    video: {
+      youtubeVideoId: "Jt6y0CWYnRo",
+      youtubeUrl: "https://youtu.be/Jt6y0CWYnRo",
+      videoTitle: "I Smoked Texas Beef With Bengali Spices 🥩🔥",
+      videoThumbnail: "https://i.ytimg.com/vi/Jt6y0CWYnRo/hqdefault.jpg",
+      videoDescription:
+        "Step-by-step video tutorial for Bengali Texas Beef BBQ—slow-smoked Halal beef brisket seasoned with cold-pressed mustard oil, 16-mesh black pepper, panch phoron, and finished with sweet-tangy Bengali tamarind jaggery BBQ glaze.",
+      uploadDate: "2026-12-05",
+      videoEnabled: true,
+    },
   },
   {
     id: "rec-bengali-mango-chutney",
