@@ -23,6 +23,7 @@ import {
   Compass,
   ShoppingBag,
   Video,
+  Clock,
 } from "lucide-react";
 
 interface HeaderProps {
@@ -72,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: "Guides", route: "/guides" },
     { label: "Food Culture", route: "/culture" },
     { label: "Halal Pantry", route: "/pantry" },
+    { label: "Prayer Times", route: "/prayer-times" },
     { label: "Tools", route: "/tools" },
     { label: "About", route: "/about" },
   ];
@@ -460,6 +462,21 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Video className="w-4 h-4 text-[#E97520]" />
                 <span>Watch &amp; Cook Videos</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate("/prayer-times");
+                }}
+                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm font-medium transition-colors ${
+                  currentRoute === "/prayer-times" || currentRoute.startsWith("/prayer-times/")
+                    ? "bg-[#FFF9F0] text-[#E97520] font-bold"
+                    : "text-[#30302F] hover:bg-[#FAF9F6]"
+                }`}
+              >
+                <Clock className="w-4 h-4 text-[#2D7A52]" />
+                <span>Prayer Times &amp; Qibla</span>
               </button>
 
               <button

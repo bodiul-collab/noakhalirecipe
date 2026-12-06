@@ -110,6 +110,35 @@ app.get("/watch-and-cook", (_req, res, next) => {
   next();
 });
 
+// Legacy Prayer Times city slug canonical 301 redirects
+app.get(["/prayer-times/toronto-ca", "/prayer-times/toronto-ca/"], (_req, res) => {
+  res.redirect(301, "/prayer-times/toronto-on");
+});
+app.get(["/prayer-times/dhaka-bd", "/prayer-times/dhaka-bd/"], (_req, res) => {
+  res.redirect(301, "/prayer-times/dhaka-bangladesh");
+});
+
+// Prerendered Prayer Times Dashboard, City Directory & City Page Handlers (production builds)
+if (process.env.NODE_ENV === "production") {
+  app.get("/prayer-times", (_req, res, next) => {
+    const prayerHtml = path.join(process.cwd(), "dist", "prayer-times.html");
+    if (fs.existsSync(prayerHtml)) return res.sendFile(prayerHtml);
+    next();
+  });
+
+  app.get("/prayer-times/cities", (_req, res, next) => {
+    const citiesHtml = path.join(process.cwd(), "dist", "prayer-times", "cities.html");
+    if (fs.existsSync(citiesHtml)) return res.sendFile(citiesHtml);
+    next();
+  });
+
+  app.get("/prayer-times/:slug", (req, res, next) => {
+    const { slug } = req.params;
+    const cityHtml = path.join(process.cwd(), "dist", "prayer-times", `${slug}.html`);
+    if (fs.existsSync(cityHtml)) return res.sendFile(cityHtml);
+    next();
+  });
+}
 // Initialize Gemini Client
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;

@@ -21,6 +21,9 @@ const { CATEGORIES } = require("../src/data/categories.ts");
 const { COOKING_GUIDES } = require("../src/data/guides.ts");
 const { FOOD_CULTURE_ARTICLES } = require("../src/data/foodCulture.ts");
 const { BLOG_POSTS } = require("../src/data/blog.ts");
+const { getAllSeoCities, getSeoCityBySlug } = require("../src/prayer-times/data/seoCities.ts");
+const { calculatePrayerTimes } = require("../src/prayer-times/utils/prayer.ts");
+const { DEFAULT_SETTINGS } = require("../src/prayer-times/utils/storage.ts");
 const {
   renderRecipePage,
   resolveAssetUrl,
@@ -592,6 +595,277 @@ function renderStaticHubHtml(baseHtmlTemplate, slug, title, description) {
   });
 }
 
+function renderPrayerDashboardHtml(baseHtmlTemplate, seoCities) {
+  const canonicalUrl = `${ORIGIN}/prayer-times`;
+  const title = "Muslim Prayer Times, Qibla Compass & Hijri Calendar | Noakhali Kitchen";
+  const description =
+    "Live Islamic prayer timetable (Fajr, Dhuhr, Asr, Maghrib, Isha) with Hanafi/Shafi Asr options, ISNA & Karachi methods, Qibla compass, Ramadan Suhoor & Iftar countdown, and dual Hijri calendar.";
+
+  const featuredSlugs = ["houston-tx", "toronto-on", "london-uk", "dhaka-bangladesh", "new-york-ny", "dallas-tx", "chicago-il", "detroit-mi"];
+  const featured = featuredSlugs.map((s) => seoCities.find((c) => c.slug === s)).filter(Boolean);
+
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Noakhali Kitchen Prayer Times",
+    url: canonicalUrl,
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "All",
+    description,
+  };
+
+  const bodyHtml = `
+    <div class="min-h-screen bg-stone-50 text-slate-900">
+      ${renderSiteHeader("/prayer-times")}
+      <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#2D7A52]">Noakhali Kitchen &middot; Prayer Timetable &amp; Qibla Finder</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Muslim Prayer Times, Qibla Compass &amp; Dual Hijri Calendar</h1>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(description)}</p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-bold">
+            <a href="/prayer-times/cities" class="px-4 py-2 rounded-lg bg-[#064e3b] text-white">Browse Worldwide City Directory &rarr;</a>
+            <a href="/recipes" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-800">Halal Meal &amp; Iftar Recipes</a>
+          </div>
+        </div>
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-slate-900">Popular City Prayer Pages</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            ${featured
+              .map((c) => {
+                const label = c.countryCode === "US" || c.countryCode === "CA" ? `${c.name}, ${c.stateCode}` : `${c.name}, ${c.country}`;
+                return `<a href="/prayer-times/${escapeHtml(c.slug)}" class="p-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-900 hover:border-[#064e3b] block">${escapeHtml(label)}<span class="block font-normal text-slate-500 mt-1">${escapeHtml(c.timeZone)}</span></a>`;
+              })
+              .join("")}
+          </div>
+        </section>
+      </main>
+      ${renderSiteFooter()}
+    </div>
+  `;
+
+  return assembleStandardPage(baseHtmlTemplate, {
+    title,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    imageUrl: `${ORIGIN}/prayer-times/pwa-512x512.png`,
+    jsonLdData,
+    bodyHtml,
+  });
+}
+
+function renderPrayerCitiesHtml(baseHtmlTemplate, seoCities) {
+  const canonicalUrl = `${ORIGIN}/prayer-times/cities`;
+  const title = "Worldwide Muslim Prayer Times City Directory | Noakhali Kitchen";
+  const description =
+    "Browse daily Muslim prayer times, Qibla compass, and Ramadan Suhoor & Iftar schedules across the United States, Canada, United Kingdom, Bangladesh, and worldwide.";
+
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Worldwide Muslim Prayer Times City Directory",
+    url: canonicalUrl,
+    description,
+  };
+
+  const bodyHtml = `
+    <div class="min-h-screen bg-stone-50 text-slate-900">
+      ${renderSiteHeader("/prayer-times")}
+      <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 space-x-1">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/prayer-times">Prayer Times</a> <span>/</span>
+          <span>Worldwide City Directory</span>
+        </nav>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Worldwide Prayer Times City Directory</h1>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(description)}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${seoCities
+            .map((c) => {
+              const label = c.countryCode === "US" || c.countryCode === "CA" ? `${c.name}, ${c.stateCode}` : `${c.name}, ${c.country}`;
+              return `
+              <article class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+                <p class="text-[11px] font-semibold uppercase text-slate-500">${escapeHtml(c.state)}, ${escapeHtml(c.country)}</p>
+                <h2 class="text-base font-bold text-slate-900"><a href="/prayer-times/${escapeHtml(c.slug)}">${escapeHtml(label)}</a></h2>
+                <p class="text-xs text-slate-600">${escapeHtml(c.metaDescription)}</p>
+                <a href="/prayer-times/${escapeHtml(c.slug)}" class="inline-block text-xs font-bold text-[#064e3b]">View Prayer Times &rarr;</a>
+              </article>
+            `;
+            })
+            .join("")}
+        </div>
+      </main>
+      ${renderSiteFooter()}
+    </div>
+  `;
+
+  return assembleStandardPage(baseHtmlTemplate, {
+    title,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    imageUrl: `${ORIGIN}/prayer-times/pwa-512x512.png`,
+    jsonLdData,
+    bodyHtml,
+  });
+}
+
+function renderPrayerCityDetailHtml(baseHtmlTemplate, city) {
+  const displayRegion =
+    city.countryCode === "US" || city.countryCode === "CA"
+      ? `${city.name}, ${city.stateCode}`
+      : `${city.name}, ${city.country}`;
+  const canonicalUrl = `${ORIGIN}/prayer-times/${city.slug}`;
+  const title = `Prayer Times in ${displayRegion} Today | Noakhali Kitchen`;
+  const description = city.metaDescription;
+
+  const sampleLocation = {
+    type: "city",
+    name: displayRegion,
+    stateCode: city.countryCode === "US" || city.countryCode === "CA" ? city.stateCode : city.countryCode,
+    latitude: city.latitude,
+    longitude: city.longitude,
+    timeZone: city.timeZone,
+  };
+  const sampleSettings = {
+    ...DEFAULT_SETTINGS,
+    calculationMethod:
+      city.countryCode === "BD"
+        ? "karachi"
+        : city.countryCode === "GB"
+        ? "mwl"
+        : "isna",
+    asrMadhab: "hanafi",
+  };
+  const calculated = calculatePrayerTimes(sampleLocation, sampleSettings, new Date());
+
+  const jsonLdData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Prayer Times", item: `${ORIGIN}/prayer-times` },
+          { "@type": "ListItem", position: 3, name: "City Directory", item: `${ORIGIN}/prayer-times/cities` },
+          { "@type": "ListItem", position: 4, name: displayRegion, item: canonicalUrl },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: "en",
+        about: {
+          "@type": "Place",
+          name: `${city.name}, ${city.country}`,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: city.name,
+            addressRegion: city.state,
+            addressCountry: city.countryCode,
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: city.latitude,
+            longitude: city.longitude,
+          },
+        },
+      },
+    ],
+  };
+
+  const nearbyLinks = (city.nearbySlugs || [])
+    .map((s) => getSeoCityBySlug(s))
+    .filter(Boolean);
+
+  const bodyHtml = `
+    <div class="min-h-screen bg-stone-50 text-slate-900">
+      ${renderSiteHeader("/prayer-times")}
+      <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+        <nav aria-label="Breadcrumb" class="text-xs text-slate-500 space-x-1">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/prayer-times">Prayer Times</a> <span>/</span>
+          <a href="/prayer-times/cities">Cities</a> <span>/</span>
+          <span>${escapeHtml(displayRegion)}</span>
+        </nav>
+
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#064e3b]">
+            ${escapeHtml(city.state)}, ${escapeHtml(city.country)} &middot; ${escapeHtml(city.timeZone)} &middot; ${escapeHtml(city.banglaTitle)}
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Prayer Times in ${escapeHtml(displayRegion)} Today</h1>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(city.intro)}</p>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">Daily Prayer Timetable (${escapeHtml(calculated.gregorian.formattedEn)})</h2>
+          <p class="text-xs text-slate-500">Hijri Date: ${escapeHtml(calculated.hijri.formattedEn)} &middot; Qibla Direction: ${calculated.qiblaDegrees}&deg; (${escapeHtml(calculated.qiblaCardinal.en)})</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${calculated.list
+              .map(
+                (p) => `
+              <div class="p-3 rounded-xl bg-stone-50 border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">${escapeHtml(p.nameEn)} (${escapeHtml(p.nameBn)})</div>
+                <div class="text-base font-bold text-slate-900">${escapeHtml(p.formattedTime)}</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-bold text-slate-900">Prominent Mosques &amp; Islamic Centers</h2>
+            <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+              ${city.prominentMosques.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+            <h2 class="text-base font-bold text-slate-900">Halal Food &amp; Neighborhood Hubs</h2>
+            <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+              ${city.halalHubs.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+
+        ${
+          nearbyLinks.length > 0
+            ? `
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+          <h2 class="text-sm font-bold text-slate-900">Nearby Cities &amp; Global Hubs</h2>
+          <div class="flex flex-wrap gap-2">
+            ${nearbyLinks
+              .map((n) => {
+                const nLabel = n.countryCode === "US" || n.countryCode === "CA" ? `${n.name}, ${n.stateCode}` : `${n.name}, ${n.country}`;
+                return `<a href="/prayer-times/${escapeHtml(n.slug)}" class="px-3 py-1.5 rounded-lg bg-stone-100 text-xs font-semibold text-slate-800">${escapeHtml(nLabel)}</a>`;
+              })
+              .join("")}
+          </div>
+        </section>
+        `
+            : ""
+        }
+      </main>
+      ${renderSiteFooter()}
+    </div>
+  `;
+
+  return assembleStandardPage(baseHtmlTemplate, {
+    title,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    imageUrl: `${ORIGIN}/prayer-times/pwa-512x512.png`,
+    jsonLdData,
+    bodyHtml,
+  });
+}
+
 function prerenderAllPages() {
   if (!fs.existsSync(DIST_INDEX)) {
     console.error("[Prerender] Error: dist/index.html not found! Run vite build first.");
@@ -701,6 +975,13 @@ function prerenderAllPages() {
     writeFlatHtml(slug, renderStaticHubHtml(baseHtmlTemplate, slug, hubTitle, hubDesc));
   }
 
+  // 8b. Prerender Prayer Times dashboard, worldwide city directory & canonical city pages
+  const prayerSeoCities = getAllSeoCities();
+  writeFlatHtml("prayer-times", renderPrayerDashboardHtml(baseHtmlTemplate, prayerSeoCities));
+  writeFlatHtml("prayer-times/cities", renderPrayerCitiesHtml(baseHtmlTemplate, prayerSeoCities));
+  for (const pCity of prayerSeoCities) {
+    writeFlatHtml(`prayer-times/${pCity.slug}`, renderPrayerCityDetailHtml(baseHtmlTemplate, pCity));
+  }
   // 9. Populate dist/index.html <div id="root"> with crawlable homepage links for root crawlers
   const featured = RECIPES.filter((r) => r.isFeatured || r.isTrending).slice(0, 12);
   const homeSemanticHtml = `

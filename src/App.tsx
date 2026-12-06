@@ -45,6 +45,10 @@ const WatchAndCookView = lazy(() =>
   import("./views/WatchAndCookView").then((m) => ({ default: m.WatchAndCookView }))
 );
 
+const PrayerTimesView = lazy(() =>
+  import("./views/PrayerTimesView").then((m) => ({ default: m.PrayerTimesView }))
+);
+
 const ViewLoadingFallback: React.FC = () => (
   <div
     className="w-full min-h-[50vh] flex items-center justify-center bg-[#FAF9F6] dark:bg-[#141413] transition-colors"
@@ -347,6 +351,14 @@ export default function App() {
         } catch {}
         return "/guides/how-to-build-a-bangladeshi-spice-base";
       }
+      if (p === "/prayer-times/toronto-ca") {
+        try { window.history.replaceState({}, "", "/prayer-times/toronto-on"); } catch {}
+        return "/prayer-times/toronto-on";
+      }
+      if (p === "/prayer-times/dhaka-bd") {
+        try { window.history.replaceState({}, "", "/prayer-times/dhaka-bangladesh"); } catch {}
+        return "/prayer-times/dhaka-bangladesh";
+      }
       return p || "/";
     }
     return "/";
@@ -474,6 +486,14 @@ export default function App() {
         } catch {}
         path = "/guides/how-to-build-a-bangladeshi-spice-base";
       }
+      if (path === "/prayer-times/toronto-ca") {
+        try { window.history.replaceState({}, "", "/prayer-times/toronto-on"); } catch {}
+        path = "/prayer-times/toronto-on";
+      }
+      if (path === "/prayer-times/dhaka-bd") {
+        try { window.history.replaceState({}, "", "/prayer-times/dhaka-bangladesh"); } catch {}
+        path = "/prayer-times/dhaka-bangladesh";
+      }
       setCurrentRoute(path);
       const slug = extractRecipeSlug(path);
       setSelectedRecipeSlug(slug);
@@ -522,6 +542,12 @@ export default function App() {
       route = "/guides/how-to-build-a-bangladeshi-spice-base";
     }
 
+    if (route === "/prayer-times/toronto-ca") {
+      route = "/prayer-times/toronto-on";
+    }
+    if (route === "/prayer-times/dhaka-bd") {
+      route = "/prayer-times/dhaka-bangladesh";
+    }
     setCurrentRoute(route);
 
     const detailSlug = extractRecipeSlug(route);
@@ -729,6 +755,18 @@ export default function App() {
         <WatchAndCookView
           onNavigate={navigate}
           onSelectRecipe={handleSelectRecipe}
+        />
+      );
+    }
+
+    // Prayer Times Hub, Worldwide Directory & City Pages
+    if (path === "/prayer-times" || path.startsWith("/prayer-times/")) {
+      return (
+        <PrayerTimesView
+          currentRoute={path}
+          onNavigate={navigate}
+          isDarkMode={theme === "dark"}
+          onToggleTheme={handleToggleTheme}
         />
       );
     }

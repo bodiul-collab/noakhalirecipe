@@ -19,6 +19,7 @@ const { COOKING_GUIDES } = require("../src/data/guides.ts");
 const { FOOD_CULTURE_ARTICLES } = require("../src/data/foodCulture.ts");
 const { CATEGORIES } = require("../src/data/categories.ts");
 const { BLOG_POSTS } = require("../src/data/blog.ts");
+const { getAllSeoCities } = require("../src/prayer-times/data/seoCities.ts");
 
 const DOMAIN = "https://www.noakhalikitchen.com";
 
@@ -92,6 +93,16 @@ function generateSitemap() {
   addUrl("/privacy", null, "Institutional");
   addUrl("/terms", null, "Institutional");
   addUrl("/affiliate-disclosure", null, "Institutional");
+
+  // 8. Prayer Times Hub, Worldwide City Directory & Canonical City Pages
+  addUrl("/prayer-times", null, "Prayer Times");
+  addUrl("/prayer-times/cities", null, "Prayer Times");
+
+  const prayerCities = getAllSeoCities();
+  for (const city of prayerCities) {
+    addUrl(`/prayer-times/${city.slug}`, null, "Prayer Times Cities");
+  }
+
 
   // Build XML structure
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;

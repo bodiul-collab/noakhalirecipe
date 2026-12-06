@@ -226,6 +226,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Halal Pantry &amp; Nutrition
                 </a>
               </li>
+              <li>
+                <a
+                  href="/prayer-times"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate("/prayer-times");
+                  }}
+                  className="hover:text-[#E7A52B] transition-colors"
+                >
+                  Prayer Times &amp; Qibla
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/prayer-times/cities"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate("/prayer-times/cities");
+                  }}
+                  className="hover:text-[#E7A52B] transition-colors"
+                >
+                  Worldwide Prayer City Directory
+                </a>
+              </li>
             </ul>
           </div>
 

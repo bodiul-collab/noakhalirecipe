@@ -1,0 +1,35 @@
+{
+  "id": "/prayer-times",
+  "name": "Noakhali Kitchen Prayer Times",
+  "short_name": "NK Prayer",
+  "description": "Live Muslim prayer times, Hanafi/ISNA timetable, Qibla compass, Ramadan Suhoor & Iftar countdown, and dual Hijri calendar from Noakhali Kitchen.",
+  "start_url": "/prayer-times",
+  "scope": "/prayer-times",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#064e3b",
+  "background_color": "#0c0a09",
+  "icons": [
+    {
+      "src": "/prayer-times/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/prayer-times/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/prayer-times/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/prayer-times/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

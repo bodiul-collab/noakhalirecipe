@@ -13,3 +13,9 @@
 /guides/essential-bengali-spices-guide/  /guides/how-to-build-a-bangladeshi-spice-base  301
 /directory/*  /recipes  301
 /directory  /recipes  301
+
+# Prayer Times legacy city URL canonical redirects
+/prayer-times/toronto-ca  /prayer-times/toronto-on  301
+/prayer-times/toronto-ca/  /prayer-times/toronto-on  301
+/prayer-times/dhaka-bd  /prayer-times/dhaka-bangladesh  301
+/prayer-times/dhaka-bd/  /prayer-times/dhaka-bangladesh  301
