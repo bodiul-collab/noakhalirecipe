@@ -151,7 +151,7 @@ export const CATEGORIES: CategoryHub[] = [
     fullDescription:
       "Snack time in Muslim households is a lively affair of spiced pastry triangles, hot fried fritters, and sweet chutneys served alongside cardamom milk tea (chai).",
     image: IMAGES.streetFood,
-    featuredRecipeSlugs: ["canjeero", "beguni-eggplant-pakora", "chitoi-pitha", "patishapta-pitha", "kholaja-pitha", "plain-paratha", "keema-paratha", "corned-beef-reuben-sandwich", "shrimp-tandoori", "bengali-mango-chutney", "dal-piyaju-pakora", "chicken-patty", "egg-roll", "black-chana", "hummus", "crispy-falafel", "authentic-lebanese-baba-ganoush", "tuna-fish-kebab-fritters", "birria-tacos-beef-quesabirria-consome", "kibbeh-lebanese-fried-bulgur-stuffed-shells", "traditional-teler-pitha-gur-pitha", "crispy-halal-samosas"],
+    featuredRecipeSlugs: ["puran-dhakar-golgolla", "canjeero", "beguni-eggplant-pakora", "chitoi-pitha", "patishapta-pitha", "kholaja-pitha", "plain-paratha", "keema-paratha", "corned-beef-reuben-sandwich", "shrimp-tandoori", "bengali-mango-chutney", "dal-piyaju-pakora", "chicken-patty", "egg-roll", "black-chana", "hummus", "crispy-falafel", "authentic-lebanese-baba-ganoush", "tuna-fish-kebab-fritters", "birria-tacos-beef-quesabirria-consome", "kibbeh-lebanese-fried-bulgur-stuffed-shells", "traditional-teler-pitha-gur-pitha", "crispy-halal-samosas"],
     faqs: [
       {
         question: "Can samosas be prepared in advance?",
@@ -190,7 +190,7 @@ export const CATEGORIES: CategoryHub[] = [
     fullDescription:
       "Transport your kitchen to the bustling night markets of Bangkok, Dhaka, Chittagong, and Old Delhi with street foods bursting with tangy tamarind, roasted cumin, and fiery green chilies.",
     image: IMAGES.padThai,
-    featuredRecipeSlugs: ["beguni-eggplant-pakora", "chicken-lo-mein", "carne-asada-steak-tacos", "peri-peri-chicken", "keema-paratha", "bangladeshi-beef-noodles", "bihari-boti-kebabs", "crispy-falafel", "authentic-chicken-shawarma", "seekh-kebab", "thai-style-papaya-salad-som-tum", "authentic-halal-pad-thai", "chicken-satay-satay-gai", "crispy-halal-samosas"],
+    featuredRecipeSlugs: ["puran-dhakar-golgolla", "beguni-eggplant-pakora", "chicken-lo-mein", "carne-asada-steak-tacos", "peri-peri-chicken", "keema-paratha", "bangladeshi-beef-noodles", "bihari-boti-kebabs", "crispy-falafel", "authentic-chicken-shawarma", "seekh-kebab", "thai-style-papaya-salad-som-tum", "authentic-halal-pad-thai", "chicken-satay-satay-gai", "crispy-halal-samosas"],
     faqs: [
       {
         question: "What is the key spice in street food?",

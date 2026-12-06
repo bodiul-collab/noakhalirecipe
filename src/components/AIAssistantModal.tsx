@@ -23,6 +23,7 @@ interface Message {
   content: string;
   sources?: GroundingSource[];
   timestamp: string;
+  isError?: boolean;
 }
 
 interface AIAssistantModalProps {
@@ -85,6 +86,13 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
 
+    const historySnapshot = messages
+      .filter((m) => !m.isError)
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
     setMessages((prev) => [...prev, userMessage]);
     setInputQuery("");
     setIsLoading(true);
@@ -96,22 +104,33 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
         body: JSON.stringify({
           query,
           mode: "general",
-          conversationHistory: messages.map((m) => ({
-            role: m.role,
-            content: m.content,
-          })),
+          conversationHistory: historySnapshot,
         }),
       });
 
+      const data = await response.json().catch(() => null);
+
       if (!response.ok) {
-        throw new Error(`Server responded with ${response.status}`);
+        const errText =
+          data?.error ||
+          data?.message ||
+          `Server responded with status ${response.status}. Please try again.`;
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: "assistant",
+            content: errText,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            isError: true,
+          },
+        ]);
+        return;
       }
 
-      const data = await response.json();
       const assistantMessage: Message = {
         role: "assistant",
-        content: data.text || "I am glad to help. Please let me know if you have more questions!",
-        sources: data.groundingSources || [],
+        content: data?.text || "I am glad to help. Please let me know if you have more questions!",
+        sources: data?.groundingSources || [],
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
 
@@ -121,8 +140,9 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
       const errorMessage: Message = {
         role: "assistant",
         content:
-          "I apologize, but I encountered a momentary connection issue. Our kitchen knowledge base is always available. Please feel free to try your question again or explore our curated recipe catalog!",
+          "Unable to reach the assistant service right now. Please check your network connection and try your question again.",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        isError: true,
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {

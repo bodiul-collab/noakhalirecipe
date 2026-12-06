@@ -1748,6 +1748,16 @@ const BASE_RECIPES: Recipe[] = [
       "Mezbani Fusion",
       "Low and Slow",
     ],
+    video: {
+      youtubeVideoId: "Jt6y0CWYnRo",
+      youtubeUrl: "https://youtu.be/Jt6y0CWYnRo",
+      videoTitle: "I Smoked Texas Beef With Bengali Spices 🥩🔥",
+      videoThumbnail: "https://i.ytimg.com/vi/Jt6y0CWYnRo/hqdefault.jpg",
+      videoDescription:
+        "Step-by-step video tutorial for Bengali Texas Beef BBQ—slow-smoked Halal beef brisket seasoned with cold-pressed mustard oil, 16-mesh black pepper, panch phoron, and finished with sweet-tangy Bengali tamarind jaggery BBQ glaze.",
+      uploadDate: "2026-12-05",
+      videoEnabled: true,
+    },
   },
   {
     id: "rec-bengali-mango-chutney",
@@ -4966,6 +4976,16 @@ const BASE_RECIPES: Recipe[] = [
       "Bengali",
       "Curry",
     ],
+    video: {
+      youtubeVideoId: "yP1jdK0PZ-8",
+      youtubeUrl: "https://youtu.be/yP1jdK0PZ-8",
+      videoTitle: "Noakhali Shorshe Ilish 🇧🇩 | Bangladesh's Famous Hilsa in Golden Mustard Gravy!",
+      videoThumbnail: "https://i.ytimg.com/vi/yP1jdK0PZ-8/hqdefault.jpg",
+      videoDescription:
+        "Step-by-step video tutorial for authentic Noakhali Shorshe Ilish—fresh Hilsa fish steaks gently poached in a silky yellow and black mustard paste gravy with kalonji, green chilies, and cold-pressed mustard oil.",
+      uploadDate: "2026-11-29",
+      videoEnabled: true,
+    },
   },
   {
     id: "rec-chicken-machboos-majboos-kabsa",
@@ -29655,6 +29675,219 @@ const BASE_RECIPES: Recipe[] = [
       "Canjeero Recipe (Somali Fermented Sourdough Flatbread / Anjero) | Noakhali Kitchen",
     seoDescription:
       "Authentic Somali Canjeero (Anjero) recipe: airy, honeycomb-dotted fermented sourdough flatbreads made with sorghum or wheat flour, cornmeal & yeast—perfect rolled warm with spiced tea.",
+  },
+  {
+    id: "rec-puran-dhakar-golgolla",
+    slug: "puran-dhakar-golgolla",
+    title: "Puran Dhakar Golgolla (পুরান ঢাকার গোলগোল্লা)",
+    category: "Halal Street Food",
+    categorySlug: "halal-street-food",
+    cuisine: "Old Dhaka (Puran Dhaka) Heritage Street Food & Bakery",
+    description:
+      "Iconic Old Dhaka street-style Golgolla—pillow-soft, honeycomb-spongy deep-fried sweet dough puffs with a shattering golden-brown crust, lightly scented with crushed green cardamom, fennel seeds, and rich caramelized sweetness.",
+    introStory:
+      "Walk past the historic tea stalls and heritage bakeries of Puran Dhaka—from Chawkbazar and Nazira Bazar to Bangshal and Shankhari Bazar—on a crisp morning or late afternoon, and you will see tall mounds of warm, glistening golden spheres stacked in brass trays beside steaming kettles of malai cha: Puran Dhakar Golgolla (পুরান ঢাকার গোলগোল্লা).\n\nUnlike dense banana fritters or syrup-soaked gulab jamun, authentic Old Dhaka Golgolla is a masterclass in yeast-fermented street pastry. A silky, slightly sticky batter of fine maida, a spoonful of semolina for subtle crunch, fragrant toasted fennel seeds (mauri), freshly pounded green cardamom, and dissolved sugar is rested until airy and alive with fermentation bubbles. Hand-scooped directly into gently shimmering oil, each orb swells rapidly into a crisp amber shell enclosing a feather-light, lacy honeycomb interior that stays cloud-soft even hours later.",
+    heroImage: IMAGES.puranDhakarGolgolla,
+    prepTimeMinutes: 15,
+    cookTimeMinutes: 15,
+    totalTimeMinutes: 120,
+    servings: 6,
+    difficulty: "Easy",
+    calories: 245,
+    rating: 4.98,
+    reviewCount: 214,
+    isTrending: true,
+    isFeatured: true,
+    isRegionalHeritage: true,
+    whySpecial:
+      "Resting a yeast-leavened maida and semolina batter until doubly aerated yields authentic Old Dhaka Golgolla with a gossamer-thin crisp crust and an airy, springy honeycomb crumb inside—never doughy or heavy.",
+    halalNotes:
+      "100% Halal, vegetarian, and free from alcohol-based flavorings. Prepared purely with wheat flour, semolina, instant yeast, whole spices, cane sugar or date jaggery, full-cream milk or water, and pure vegetable frying oil.",
+    potentialCautionNotes:
+      "Keep frying oil strictly at medium heat (335°F–350°F / 170°C–175°C). If the oil is smoking hot, the exterior browns dark before the airy yeast crumb sets inside; if too cool, the puffs absorb excess oil.",
+    ingredients: [
+      {
+        amount: "2",
+        unit: "cups (250 g)",
+        name: "All-purpose flour (Maida)",
+        notes: "sifted for an airy, uniform crumb",
+      },
+      {
+        amount: "2",
+        unit: "tbsp (20 g)",
+        name: "Fine semolina (Suji / Rava)",
+        notes: "adds Old Dhaka bakery crust crispness",
+      },
+      {
+        amount: "1/2",
+        unit: "cup (100 g)",
+        name: "Granulated cane sugar (or grated Khejur Gur)",
+        notes: "adjust up to 2/3 cup for sweeter tea-stall style",
+      },
+      {
+        amount: "1.5",
+        unit: "tsp",
+        name: "Instant dry yeast",
+        notes: "verified active for honeycomb pockets",
+      },
+      {
+        amount: "1",
+        unit: "cup (240 ml)",
+        name: "Lukewarm milk or water",
+        notes: "around 105°F–110°F (40°C); add 1–2 tbsp more if needed",
+      },
+      {
+        amount: "1",
+        unit: "tsp",
+        name: "Fennel seeds (Mauri)",
+        notes: "lightly crushed with a mortar and pestle",
+      },
+      {
+        amount: "1/2",
+        unit: "tsp",
+        name: "Freshly ground green cardamom",
+        notes: "from 4–5 pods",
+      },
+      {
+        amount: "1/4",
+        unit: "tsp",
+        name: "Fine sea salt",
+        notes: "balances sweetness cleanly",
+      },
+      {
+        amount: "1",
+        unit: "tbsp",
+        name: "Melted pure cow ghee or neutral oil",
+        notes: "mixed into batter for tender richness",
+      },
+      {
+        amount: "2",
+        unit: "tbsp",
+        name: "Full-cream milk powder (optional)",
+        notes: "classic Old Dhaka richness and deep golden color",
+      },
+      {
+        amount: "3",
+        unit: "cups",
+        name: "Neutral sunflower or soybean oil",
+        notes: "for deep-frying",
+      },
+    ],
+    substitutions: [
+      {
+        original: "Granulated cane sugar",
+        substitute: "Pure date palm jaggery (Khejur Gur) or brown sugar",
+        notes: "Gives an earthy caramel-amber crust loved in winter Old Dhaka variations.",
+      },
+      {
+        original: "Lukewarm whole milk",
+        substitute: "Warm water (plus omit milk powder)",
+        notes: "Makes the recipe 100% dairy-free / vegan while keeping the light honeycomb texture.",
+      },
+    ],
+    instructions: [
+      {
+        step: 1,
+        title: "Dissolve Sugar, Yeast & Aromatics",
+        instruction:
+          "In a deep mixing bowl, whisk the sugar and salt into the lukewarm milk (or water) until dissolved. Sprinkle in the instant yeast, cover for 5 minutes until slightly foamy on top, then stir in melted ghee, crushed fennel seeds, and ground green cardamom.",
+      },
+      {
+        step: 2,
+        title: "Beat Until Smooth, Elastic & Ribbon-Thick",
+        instruction:
+          "Add the sifted maida, fine semolina, and optional milk powder. Mix and vigorously beat the batter by hand (or wooden spoon) for 3–4 minutes until completely smooth, glossy, and stretchy—thicker than pancake batter so a scooped dollop holds a soft rounded mound rather than running thin.",
+      },
+      {
+        step: 3,
+        title: "Warm Ferment Until Doubled & Bubbly",
+        instruction:
+          "Cover the bowl tightly with a lid or damp towel and rest in a warm spot for 60 to 90 minutes until nearly doubled in volume and speckled with airy surface bubbles. Gently fold once or twice just to gather the batter without knocking out all the air.",
+      },
+      {
+        step: 4,
+        title: "Scoop & Slow-Fry to Crisp Golden Puffs",
+        instruction:
+          "Heat neutral oil in a deep kadai over medium-low heat to 340°F (170°C). Wet your fingertips (or two teaspoons) in a bowl of water, pinch off walnut-sized portions of batter, and slide them cleanly into the oil without crowding. Fry for 4–5 minutes, turning frequently with a slotted spoon so every side puffs evenly into a deep mahogany-golden sphere. Drain on a wire rack or paper towel and serve warm.",
+      },
+    ],
+    chefNotes: [
+      "Wetting your fingers with cool water before pinching each portion prevents batter from sticking and helps every Golgolla drop into the oil as a neat, seamless sphere.",
+      "Beating the batter vigorously for 3 minutes builds light gluten elasticity—that is the Old Dhaka halwai secret behind the springy interior and round puff.",
+      "Adding 2 tablespoons of fine semolina (suji) and milk powder delivers the hallmark bakery crunch on the outside and rich aroma inside.",
+    ],
+    cookingTips: [
+      "Test oil readiness with a tiny drop of batter: it should sink briefly and rise within 2 seconds surrounded by gentle bubbles, never sizzling violently.",
+      "Do not rush frying over high heat—steady medium-low heat allows the puffs to triple in volume and cook cleanly to the core.",
+      "Serve piping hot with strong Bengali dudh cha, malai cha, or a light dusting of crushed pistachios for festive guests.",
+    ],
+    commonMistakes: [
+      "Making the batter too runny, which creates flat fritters with long crispy tails instead of round Old Dhaka spheres.",
+      "Frying in overly hot oil, leaving a burnt exterior around an undercooked doughy center.",
+      "Skipping the resting fermentation time, resulting in dense, heavy puffs without the airy honeycomb crumb.",
+    ],
+    nutrition: {
+      calories: 245,
+      proteinGrams: 5,
+      carbsGrams: 38,
+      fatGrams: 8,
+      fiberGrams: 1,
+      sodiumMg: 105,
+      servingSizeDescription: "3 warm golden Golgolla puffs (approx. 95 g)",
+    },
+    storageInstructions:
+      "Store cooled Golgolla in an airtight container at room temperature for up to 2 days or refrigerate for 5 days. Re-crisp in an air fryer or oven at 350°F (175°C) for 3 minutes before serving with tea.",
+    servingSuggestions: [
+      "Pair warm with steaming cups of traditional Bengali Dudh Cha or Adeni Karak Chai for afternoon snacks.",
+      "Include alongside Chana Bhuna, Beguni, and Dal Piyaju on a vibrant Old Dhaka Iftar spread.",
+      "Dust lightly with powdered sugar or serve with warm date-palm caramel drizzle for dessert.",
+    ],
+    faqs: [
+      {
+        question: "What is Puran Dhakar Golgolla?",
+        answer:
+          "Puran Dhakar Golgolla (পুরান ঢাকার গোলগোল্লা) is a classic Old Dhaka street-food and bakery sweet snack: fermented, cardamom- and fennel-scented round fried dough puffs that are crisp outside and cloud-soft inside, traditionally served with milk tea.",
+      },
+      {
+        question: "What is the difference between Golgolla and Teler Pitha?",
+        answer:
+          "Teler Pitha is flattened and made primarily with rice flour and jaggery without yeast, giving a chewy edge and dense middle, whereas Puran Dhakar Golgolla uses wheat flour (maida) fermented with yeast to puff into airy, spongy round balls.",
+      },
+      {
+        question: "Can I make Golgolla without yeast?",
+        answer:
+          "Traditional Puran Dhaka bakery Golgolla relies on yeast for its light honeycomb crumb, though in a pinch you can substitute 1.5 tsp baking powder plus 2 tbsp plain yogurt and rest 20 minutes before frying.",
+      },
+    ],
+    author: {
+      name: "Chef Tariq Rahman",
+      role: "Regional Culinary Director & Halal Recipe Developer",
+    },
+    updatedDate: "2026-11-29",
+    tags: [
+      "Puran Dhakar Golgolla",
+      "Golgolla",
+      "Gulgula",
+      "Old Dhaka Street Food",
+      "Bangladeshi Snacks",
+      "Halal Street Food",
+      "Halal Snacks",
+      "Tea Time Snack",
+    ],
+    relatedRecipeSlugs: [
+      "beguni-eggplant-pakora",
+      "dal-piyaju-pakora",
+      "traditional-teler-pitha-gur-pitha",
+      "plain-paratha",
+      "karak-chai-spiced-milk-tea",
+    ],
+    relatedGuideSlugs: [
+      "how-to-build-a-bangladeshi-spice-base",
+    ],
+    seoTitle:
+      "Puran Dhakar Golgolla Recipe (পুরান ঢাকার গোলগোল্লা — Old Dhaka Sweet Puffs) | Noakhali Kitchen",
+    seoDescription:
+      "Authentic Puran Dhakar Golgolla (পুরান ঢাকার গোলগোল্লা) recipe: crispy golden, airy honeycomb Old Dhaka street-style sweet fried puffs scented with cardamom & fennel.",
   },
 ];
 

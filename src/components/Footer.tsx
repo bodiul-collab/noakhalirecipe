@@ -464,15 +464,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Affiliate Disclosure
                 </a>
               </li>
-              <li className="pt-1">
-                <a
-                  href="/api/download-zip"
-                  download="noakhali-kitchen-app.zip"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#E7A52B] hover:text-[#F8CD78] font-semibold transition-colors"
-                >
-                  Download Source (ZIP)
-                </a>
-              </li>
             </ul>
           </div>
 
