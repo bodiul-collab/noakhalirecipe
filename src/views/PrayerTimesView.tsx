@@ -331,6 +331,7 @@ export const PrayerTimesView: React.FC<PrayerTimesViewProps> = ({
               location.timeZone === targetCity.timeZone
             }
             onNavigate={onNavigate}
+            onToggleRamadanPreview={toggleRamadanPreview}
           />
         )}
 
