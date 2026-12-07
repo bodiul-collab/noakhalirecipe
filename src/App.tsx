@@ -376,13 +376,13 @@ export default function App() {
   const [assistantOpen, setAssistantOpen] = useState<boolean>(false);
   const [savedDrawerOpen, setSavedDrawerOpen] = useState<boolean>(false);
 
-  // Theme (default dark) and Mood Density (default tight)
+  // Theme (default light) and Mood Density (default tight)
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
       const stored = localStorage.getItem("nk_theme");
       if (stored === "light" || stored === "dark") return stored;
     } catch {}
-    return "dark";
+    return "light";
   });
 
   const [density, setDensity] = useState<"tight" | "relaxed">(() => {
