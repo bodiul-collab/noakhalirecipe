@@ -11,6 +11,7 @@ import {
   loadFavorites,
   saveFavorites,
   setA2HSDismissed,
+  hasSavedLocation,
 } from '../prayer-times/utils/storage';
 import { calculatePrayerTimes, formatPrayerTime } from '../prayer-times/utils/prayer';
 import { getMealSuggestionForTime } from '../prayer-times/data/mealIdeas';
@@ -47,6 +48,8 @@ export const PrayerTimesView: React.FC<PrayerTimesViewProps> = ({
 }) => {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [location, setLocation] = useState<UserLocation>(() => loadLocation());
+  const [isAutoDetecting, setIsAutoDetecting] = useState<boolean>(() => !hasSavedLocation());
+  const [isLocationReady, setIsLocationReady] = useState<boolean>(() => hasSavedLocation());
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [now, setNow] = useState<Date>(() => new Date());
 
@@ -59,6 +62,84 @@ export const PrayerTimesView: React.FC<PrayerTimesViewProps> = ({
   const [locationError, setLocationError] = useState<string | null>(null);
 
   const isOnline = useOnlineStatus();
+  // Automatically detect approximate visitor location through Cloudflare.
+  // Never request GPS permission and never override a manually saved location.
+  useEffect(() => {
+    const normalizedRoute =
+      currentRoute.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/prayer-times';
+
+    if (normalizedRoute !== '/prayer-times' || hasSavedLocation()) {
+      setIsAutoDetecting(false);
+      setIsLocationReady(hasSavedLocation());
+      return;
+    }
+
+    let cancelled = false;
+
+    const detectVisitorLocation = async () => {
+      try {
+        const response = await fetch('/api/visitor-location', {
+          method: 'GET',
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          throw new Error('Location service unavailable.');
+        }
+
+        const result = await response.json();
+        const detected = result?.location;
+
+        if (
+          !result?.success ||
+          !detected ||
+          !Number.isFinite(detected.latitude) ||
+          !Number.isFinite(detected.longitude) ||
+          typeof detected.timeZone !== 'string' ||
+          typeof detected.name !== 'string'
+        ) {
+          throw new Error('Automatic location detection was unavailable.');
+        }
+
+        // Confirm the time zone is valid before accepting the result.
+        new Intl.DateTimeFormat('en-US', { timeZone: detected.timeZone });
+
+        // A manual city selection made while the request was running wins.
+        if (cancelled || hasSavedLocation()) return;
+
+        const newLocation: UserLocation = {
+          type: 'coords',
+          name: detected.name,
+          stateCode: detected.stateCode || 'AUTO',
+          latitude: detected.latitude,
+          longitude: detected.longitude,
+          timeZone: detected.timeZone,
+        };
+
+        setLocation(newLocation);
+        saveLocation(newLocation);
+        setLocationError(null);
+        setIsLocationReady(true);
+      } catch (error) {
+        if (!cancelled) {
+          setLocationError(
+            'We could not detect your approximate location. Please choose your city to see local prayer times.'
+          );
+          setIsLocationReady(false);
+        }
+      } finally {
+        if (!cancelled) setIsAutoDetecting(false);
+      }
+    };
+
+    setIsAutoDetecting(true);
+    detectVisitorLocation();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentRoute]);
 
   // Live 1-second timer for clock & countdown
   useEffect(() => {

@@ -118,3 +118,20 @@ export function setA2HSDismissed(val: boolean): void {
     console.warn('Failed to set A2HS dismissed flag:', e);
   }
 }
+export function hasSavedLocation(): boolean {
+  try {
+    const raw = localStorage.getItem(LOCATION_KEY);
+    if (!raw) return false;
+
+    const parsed = JSON.parse(raw);
+    return (
+      parsed &&
+      typeof parsed.latitude === 'number' &&
+      typeof parsed.longitude === 'number' &&
+      Number.isFinite(parsed.latitude) &&
+      Number.isFinite(parsed.longitude)
+    );
+  } catch {
+    return false;
+  }
+}
