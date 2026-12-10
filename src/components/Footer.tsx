@@ -82,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       if (response.status === 200 && data.success) {
         setSubscribed(true);
         setSubscribeSuccessMsg(
-          data.message || "Thank you! Welcome to the Weekly Halal Table family."
+          data.message || "Thank you. Your signup request has been received."
         );
         setEmail("");
       } else {
@@ -473,8 +473,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Weekly Halal Table
             </h4>
             <p className="text-xs text-[#E6E1D8]">
-              Get fresh Halal recipes, cooking tips, food guides, and verified community
-              discoveries in your inbox.
+              Discover halal-conscious recipes, cooking tips, food guides, and culinary heritage from Noakhali Kitchen.
             </p>
 
             {subscribed ? (
@@ -512,7 +511,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     type="submit"
                     disabled={isSubscribing}
                     className="px-3.5 py-2 bg-[#E97520] hover:bg-[#D75D17] text-white text-xs font-bold uppercase tracking-wider rounded-r transition-colors cursor-pointer disabled:opacity-60 flex items-center justify-center min-w-[42px]"
-                    title="Subscribe to Weekly Halal Table"
+                    title="Submit Weekly Halal Table signup request"
                   >
                     {isSubscribing ? (
                       <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -528,7 +527,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </div>
                 )}
                 <span className="text-[10px] text-[#8A857E] block">
-                  No spam. Unsubscribe anytime.
+                  Submitting your email expresses interest in future updates. See our Privacy Policy.
                 </span>
               </form>
             )}
@@ -542,14 +541,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             Amazon Associate I earn from qualifying purchases. Some links on
             this website may be affiliate links; if you purchase through one of these links, we
             may earn a small commission at no additional cost to you. We only recommend kitchen
-            tools, ingredients, and cookware that we thoroughly trust and use.
+            tools, ingredients, and cookware based on research and relevance to our cooking content.
           </p>
           <p>
-            <strong className="text-[#E6E1D8]">Halal Verification Disclaimer:</strong> For
-            restaurant, butcher, and commercial food product Halal status, information is
-            gathered from public certifications, community verification, and manufacturer
-            statements. Always verify directly with the respective establishment or certifying
-            body when strictly required.
+            <strong className="text-[#E6E1D8]">Halal Information Disclaimer:</strong> Information about restaurants, butchers, and commercial food products may be based on publicly available manufacturer or establishment statements and other sources. Noakhali Kitchen does not independently certify halal status. Always check current product information or contact the relevant establishment or certifying body when personal verification is important.
           </p>
         </div>
 
