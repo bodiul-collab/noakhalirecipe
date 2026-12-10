@@ -79,29 +79,3 @@ export function deleteUserRating(recipeId: string): void {
     }
   }
 }
-
-/**
- * Calculates blended aggregate rating incorporating user's local rating
- */
-export function calculateBlendedRating(
-  baseRating: number,
-  baseReviewCount: number,
-  userRating: number | null
-): { rating: number; reviewCount: number } {
-  if (!userRating) {
-    return {
-      rating: baseRating,
-      reviewCount: baseReviewCount,
-    };
-  }
-
-  // Weight original rating by reviewCount and add user's rating
-  const totalScore = baseRating * baseReviewCount + userRating;
-  const newCount = baseReviewCount + 1;
-  const calculated = Math.round((totalScore / newCount) * 100) / 100;
-
-  return {
-    rating: calculated,
-    reviewCount: newCount,
-  };
-}

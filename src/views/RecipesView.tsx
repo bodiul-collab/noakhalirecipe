@@ -50,7 +50,6 @@ import {
   loadUserRatings,
   saveUserRating,
   deleteUserRating,
-  calculateBlendedRating,
   UserRecipeRating,
 } from "../utils/ratingsStorage";
 import { updatePageSeo, toAbsoluteUrl } from "../utils/seoHead";
@@ -89,7 +88,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
   const [selectedCuisine, setSelectedCuisine] = useState<string>("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("All");
   const [selectedCollection, setSelectedCollection] = useState<string>("All");
-  const [sortBy, setSortBy] = useState<"rating" | "time" | "reviews">("rating");
+  const [sortBy, setSortBy] = useState<"time">("time");
   const RECIPES_PER_PAGE = 24;
   const [visibleCount, setVisibleCount] = useState<number>(RECIPES_PER_PAGE);
   const [recipeForCollection, setRecipeForCollection] = useState<Recipe | null>(null);
@@ -318,15 +317,6 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
 
   const currentUserRating = currentRecipe ? userRatings[currentRecipe.id] || null : null;
 
-  const blendedRating = useMemo(() => {
-    if (!currentRecipe) return { rating: 5, reviewCount: 0 };
-    return calculateBlendedRating(
-      currentRecipe.rating,
-      currentRecipe.reviewCount,
-      currentUserRating?.rating || null
-    );
-  }, [currentRecipe, currentUserRating]);
-
   // Synchronize document-head Recipe structured data (avoiding duplicate JSON-LD in DOM)
   useEffect(() => {
     if (!currentRecipe) {
@@ -398,11 +388,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
             name: inst.title,
             text: inst.instruction,
           })),
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: (currentRecipe.rating || 4.9).toString(),
-            reviewCount: (currentRecipe.reviewCount || 120).toString(),
-          },
+
           ...(currentRecipe.video?.videoEnabled &&
             currentRecipe.video?.youtubeVideoId && {
               video: {
@@ -481,7 +467,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
         el.remove();
       }
     };
-  }, [currentRecipe, servingMultiplier, blendedRating]);
+  }, [currentRecipe, servingMultiplier]);
 
   // Filtered recipes
   const filteredRecipes = useMemo(() => {
@@ -560,10 +546,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
         matchesCollection
       );
     }).sort((a, b) => {
-      if (sortBy === "rating") return b.rating - a.rating;
-      if (sortBy === "time") return a.totalTimeMinutes - b.totalTimeMinutes;
-      if (sortBy === "reviews") return b.reviewCount - a.reviewCount;
-      return 0;
+      return a.totalTimeMinutes - b.totalTimeMinutes;
     });
   }, [
     searchTerm,
@@ -728,29 +711,6 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
               {/* Meta and Reviews Bar */}
               <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#77736D]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      document.getElementById("recipe-rating-section")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="flex items-center text-[#E7A52B] hover:opacity-80 transition-opacity cursor-pointer group"
-                    title="Jump to Community Rating & Reviews"
-                  >
-                    <Star className="w-4 h-4 fill-[#E7A52B]" />
-                    <span className="ml-1 font-bold text-[#30302F] group-hover:text-[#E97520]">
-                      {blendedRating.rating}
-                    </span>
-                  </button>
-                  <span>&bull;</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      document.getElementById("recipe-rating-section")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="hover:underline hover:text-[#E97520] transition-colors cursor-pointer"
-                  >
-                    {blendedRating.reviewCount} reviews
-                  </button>
                   {currentUserRating ? (
                     <>
                       <span>&bull;</span>
@@ -1336,7 +1296,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
               </div>
             )}
 
-            {/* Community Rating & Star Review System (Persisted in LocalStorage) */}
+            {/* Personal Recipe Rating & Notes */}
             <div className="print:hidden">
               <RecipeRatingCard
                 recipe={currentRecipe}
@@ -1579,9 +1539,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="bg-[#FAF9F6] border border-[#E6E1D8] px-2.5 py-1.5 rounded text-xs text-[#30302F] focus:outline-none"
               >
-                <option value="rating">Highest Rated</option>
                 <option value="time">Fastest Cook Time</option>
-                <option value="reviews">Most Popular</option>
               </select>
             </div>
           </div>

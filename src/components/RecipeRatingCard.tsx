@@ -97,14 +97,14 @@ export const RecipeRatingCard: React.FC<RecipeRatingCardProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#E97520] flex items-center gap-1">
               <Star className="w-3.5 h-3.5 fill-[#E7A52B] text-[#E7A52B]" />
-              Community &bull; User Reviews
+              Your Personal Rating & Notes
             </span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#242423] font-serif-editorial">
-            Rate &amp; Review this Recipe
+            Your Personal Recipe Rating
           </h2>
           <p className="text-xs text-[#77736D]">
-            Have you made {recipe.title}? Your rating is saved directly to your browser's local storage so you can easily track your family favorites.
+            Save a personal rating and cooking notes for {recipe.title}. This information stays in this browser and is not shared as a public review.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export const RecipeRatingCard: React.FC<RecipeRatingCardProps> = ({
               <Check className="w-3 h-3" />
             </div>
             <span>
-              Your <strong>{selectedStars}-star rating</strong> has been stored in local storage and will persist across visits!
+              Your personal rating has been saved in this browser.
             </span>
           </div>
           <button
@@ -223,10 +223,10 @@ export const RecipeRatingCard: React.FC<RecipeRatingCardProps> = ({
 
           <div className="pt-2 border-t border-[#E6E1D8] flex items-center justify-between text-[11px] text-[#77736D]">
             <span>
-              💡 Stored securely in your browser's persistent storage (never expires).
+              Saved locally in this browser only.
             </span>
             <span className="font-medium text-[#E97520]">
-              Halal Culinary Community
+              Private to this browser
             </span>
           </div>
         </div>
@@ -322,7 +322,7 @@ export const RecipeRatingCard: React.FC<RecipeRatingCardProps> = ({
               </div>
 
               <span className="text-[11px] text-[#8A857E]">
-                Saves to your browser's persistent LocalStorage
+                Saved in this browser only
               </span>
             </div>
           </div>

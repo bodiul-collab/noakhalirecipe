@@ -317,7 +317,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
               Affiliate Disclosure:
             </strong>
             <p>
-              As an Amazon Associate I earn from qualifying purchases. Some links on Noakhali Kitchen are affiliate links; if you purchase through one of these links, we may earn a small commission at no additional cost to you. Our recommendations are based strictly on relevance, culinary testing, and practical utility for the recipes and cooking techniques featured on this site.
+              As an Amazon Associate I earn from qualifying purchases. Some links on Noakhali Kitchen are affiliate links; if you purchase through one of these links, we may earn a small commission at no additional cost to you. Our recommendations are research-based and consider available product descriptions, specifications, intended uses, and relevance to the recipes and cooking techniques featured on this site. Unless explicitly stated otherwise, we do not claim to have personally purchased, used, or tested the products.
             </p>
           </div>
         </section>
@@ -896,10 +896,10 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some links on Noakhali Kitchen are affiliate links. If you purchase through one of these links, we may earn a small commission at no additional cost to you. Our recommendations are based on practical relevance and usefulness to the recipes and cooking techniques featured on this site.
+                <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some links on Noakhali Kitchen are affiliate links. If you purchase through one of these links, we may earn a small commission at no additional cost to you. Our recommendations are research-based and consider available product descriptions, specifications, intended uses, and relevance to the recipes and cooking techniques featured on this site. Unless explicitly stated otherwise, we do not claim to have personally purchased, used, or tested the products.
               </p>
               <p className="text-xs text-[#77736D] leading-relaxed">
-                Our culinary testing focuses exclusively on practical utility: how pots handle dum steam trapping, how stones release whole seed aromatics, and how heavy steel distributes prolonged searing heat without scorching delicate spices.
+                Our product information is intended to help readers understand potential uses and considerations. Product details, performance, quality, and suitability can vary. Please confirm current specifications and safety information with the manufacturer or retailer before purchasing.
               </p>
             </section>
 

@@ -129,11 +129,6 @@ function renderRecipePage(recipe, baseHtmlTemplate, options = {}) {
             ...(recipe.nutrition.sodiumMg && { sodiumContent: `${recipe.nutrition.sodiumMg} mg` }),
           },
         }),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: (recipe.rating || 4.9).toString(),
-          reviewCount: (recipe.reviewCount || 120).toString(),
-        },
         ...(recipe.video &&
           recipe.video.videoEnabled &&
           recipe.video.youtubeVideoId && {

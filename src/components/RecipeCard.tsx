@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, Star, Bookmark, ChefHat, FolderHeart } from "lucide-react";
+import { Clock, Bookmark, ChefHat, FolderHeart } from "lucide-react";
 import { Recipe, RecipeCollection } from "../types";
 
 interface RecipeCardProps {
@@ -89,26 +89,11 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
 
       {/* Content Body */}
       <div className="p-4 sm:p-5 flex flex-col flex-1 font-ui">
-        {/* Rating and Reviews */}
-        <div className="flex items-center justify-between text-xs text-[#77736D] mb-1.5 font-ui">
-          <div className="flex items-center gap-1.5">
-            <div className="flex items-center text-[#E7A52B]">
-              <Star className="w-3.5 h-3.5 fill-[#E7A52B]" />
-              <span className="ml-1 font-bold text-[#30302F]">{recipe.rating}</span>
-            </div>
-            <span>&bull;</span>
-            <span>({recipe.reviewCount} reviews)</span>
+        {typeof userRating === "number" && (
+          <div className="text-[10px] font-bold text-[#D75D17] mb-1.5 font-ui">
+            Your rating: {userRating}/5
           </div>
-          {typeof userRating === "number" && (
-            <span
-              className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#D75D17] bg-[#FFF9F0] border border-[#F8CD78]/60 px-1.5 py-0.5 rounded shadow-2xs"
-              title={`You rated this recipe ${userRating} out of 5 stars`}
-            >
-              <Star className="w-2.5 h-2.5 fill-[#E7A52B] text-[#E7A52B]" />
-              <span>You: {userRating}★</span>
-            </span>
-          )}
-        </div>
+        )}
 
         {/* Title */}
         <h3 className="text-sm sm:text-base font-bold text-[#242423] font-heading group-hover:text-[#E97520] transition-colors line-clamp-2 mb-2 leading-snug tracking-wide uppercase">
@@ -190,4 +175,3 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
     </article>
   );
 };
-
