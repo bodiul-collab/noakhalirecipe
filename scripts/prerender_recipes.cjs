@@ -183,7 +183,7 @@ function renderWatchAndCookHtml(baseHtmlTemplate, recipes) {
         contentUrl: introVideoUrl,
         encodingFormat: "video/mp4",
         duration: "PT1M5S",
-        uploadDate: "2026-11-16",
+        uploadDate: "2026-11-16T00:00:00+00:00",
         publisher: {
           "@id": `${ORIGIN}/#organization`,
         },
