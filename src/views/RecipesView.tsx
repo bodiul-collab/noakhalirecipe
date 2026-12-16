@@ -61,6 +61,17 @@ const toIsoDate = (dateStr?: string): string | undefined => {
   return new Date(timestamp).toISOString().split("T")[0];
 };
 
+const toIsoDateTime = (dateStr?: string, fallbackDate = "2026-10-20"): string => {
+  const fullIsoWithTz = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+  if (dateStr && fullIsoWithTz.test(dateStr.trim())) {
+    return dateStr.trim();
+  }
+  const isoDay =
+    (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim()) ? dateStr.trim() : toIsoDate(dateStr)) ||
+    fallbackDate;
+  return isoDay + "T00:00:00+00:00";
+};
+
 interface RecipesViewProps {
   initialSlug?: string;
   onNavigate: (route: string) => void;
@@ -406,10 +417,10 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
                   currentRecipe.video.youtubeUrl ||
                   `https://youtu.be/${currentRecipe.video.youtubeVideoId}`,
                 embedUrl: `https://www.youtube.com/embed/${currentRecipe.video.youtubeVideoId}`,
-                uploadDate:
-                  currentRecipe.video.uploadDate ||
-                  toIsoDate(currentRecipe.updatedDate) ||
-                  "2026-10-20",
+                uploadDate: toIsoDateTime(
+                  currentRecipe.video.uploadDate || currentRecipe.updatedDate,
+                  "2026-10-20"
+                ),
                 ...(currentRecipe.video.videoDuration && {
                   duration: currentRecipe.video.videoDuration,
                 }),

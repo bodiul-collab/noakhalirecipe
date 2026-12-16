@@ -38,6 +38,18 @@ function toIsoDate(dateStr) {
   return d.toISOString().split("T")[0];
 }
 
+function toIsoDateTime(dateStr, fallbackDate = "2026-10-20") {
+  const fullIsoWithTz = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+  if (dateStr && fullIsoWithTz.test(String(dateStr).trim())) {
+    return String(dateStr).trim();
+  }
+  const isoDay =
+    (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr).trim())
+      ? String(dateStr).trim()
+      : toIsoDate(dateStr)) || fallbackDate;
+  return isoDay + "T00:00:00+00:00";
+}
+
 function resolveAssetUrl(heroImage, distAssetsDir, origin) {
   const baseOrigin = origin || "https://www.noakhalikitchen.com";
   if (!heroImage) return `${baseOrigin}/icon.svg`;
@@ -145,7 +157,7 @@ function renderRecipePage(recipe, baseHtmlTemplate, options = {}) {
                 recipe.video.youtubeUrl ||
                 `https://youtu.be/${recipe.video.youtubeVideoId}`,
               embedUrl: `https://www.youtube.com/embed/${recipe.video.youtubeVideoId}`,
-              uploadDate: recipe.video.uploadDate || isoDate,
+              uploadDate: toIsoDateTime(recipe.video.uploadDate || isoDate),
               ...(recipe.video.videoDuration && {
                 duration: recipe.video.videoDuration,
               }),

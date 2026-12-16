@@ -112,7 +112,7 @@ export const WatchAndCookView: React.FC<WatchAndCookViewProps> = ({
           "contentUrl": "https://www.noakhalikitchen.com/videos/noakhali-kitchen-intro.mp4",
           "encodingFormat": "video/mp4",
           "duration": "PT1M5S",
-          "uploadDate": "2026-11-16",
+          "uploadDate": "2026-11-16T00:00:00+00:00",
           "publisher": {
             "@id": "https://www.noakhalikitchen.com/#organization",
           },
